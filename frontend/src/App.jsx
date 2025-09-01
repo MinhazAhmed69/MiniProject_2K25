@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Camera, Languages, Download, Upload, Play } from 'lucide-react'
+import { Camera, Download, Upload, Play } from 'lucide-react'
+import "./App.css"
 
 function App() {
   const [inputMethod, setInputMethod] = useState('camera')
@@ -9,11 +10,8 @@ function App() {
 
   const handleTranslate = () => {
     setIsProcessing(true)
-    
-    // Simulate API call to your ML backend
     setTimeout(() => {
       setIsProcessing(false)
-      // Sample translation - this would come from your backend
       const translations = {
         kannada: 'ನಮಸ್ಕಾರ (Hello)',
         hindi: 'नमस्ते (Hello)',
@@ -25,160 +23,137 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4 md:p-8">
-      <header className="max-w-6xl mx-auto mb-8">
-        <h1 className="text-3xl md:text-4xl font-bold text-center text-indigo-800">
-          Sign Language Translator
-        </h1>
-        <p className="text-center text-indigo-600 mt-2">
-          Translating Indian/American Sign Language to Regional Languages
-        </p>
+    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-blue-50 to-purple-100 p-6">
+      {/* Header */}
+      <header className="bg-white shadow-md mb-8">
+        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+          <h1 className="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-600 font-fancy">
+            Sign Language Translator
+          </h1>
+          <button className="md:hidden p-2 text-purple-700 hover:text-pink-500 focus:outline-none">
+            ☰
+          </button>
+          <nav className="hidden md:flex items-center space-x-8">
+            <a href="#input" className="relative text-purple-700 font-medium hover:text-pink-500 transition group">
+              Input
+              <span className="absolute left-0 -bottom-1 w-0 h-0.5 bg-gradient-to-r from-pink-500 to-purple-500 transition-all group-hover:w-full"></span>
+            </a>
+            <a href="#output" className="relative text-purple-700 font-medium hover:text-pink-500 transition group">
+              Output
+              <span className="absolute left-0 -bottom-1 w-0 h-0.5 bg-gradient-to-r from-pink-500 to-purple-500 transition-all group-hover:w-full"></span>
+            </a>
+            <a href="#about" className="relative text-purple-700 font-medium hover:text-pink-500 transition group">
+              About
+              <span className="absolute left-0 -bottom-1 w-0 h-0.5 bg-gradient-to-r from-pink-500 to-purple-500 transition-all group-hover:w-full"></span>
+            </a>
+          </nav>
+        </div>
       </header>
 
-      <main className="max-w-6xl mx-auto bg-white rounded-xl shadow-lg p-6">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Input Section */}
-          <div className="space-y-6">
-            <h2 className="text-xl font-semibold text-gray-800 flex items-center gap-2">
+      {/* Main */}
+      <main className="max-w-3xl mx-auto bg-gradient-to-br from-white via-indigo-50 to-purple-50 border border-indigo-100 rounded-2xl shadow-xl p-8 space-y-10 transition-transform hover:scale-[1.01]">
+        
+        {/* Input Section */}
+        <section id="input" className="space-y-5">
+          <div className="flex gap-4">
+            <button 
+              className={`flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold transition ${
+                inputMethod === 'camera' 
+                  ? 'bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-600 text-white' 
+                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200 font-semibold'
+              }`}
+              onClick={() => setInputMethod('camera')}
+            >
+              <Camera className="w-5 h-5" />
+              Camera
+            </button>
+            <button 
+              className={`flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold transition ${
+                inputMethod === 'upload' 
+                  ? 'bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-600 text-white' 
+                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200 font-semibold'
+              }`}
+              onClick={() => setInputMethod('upload')}
+            >
               <Upload className="w-5 h-5" />
-              Input
-            </h2>
-            
-            <div className="flex gap-4 mb-4">
-              <button 
-                className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${
-                  inputMethod === 'camera' 
-                    ? 'bg-indigo-600 text-white shadow-md' 
-                    : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
-                }`}
-                onClick={() => setInputMethod('camera')}
-              >
-                <Camera className="w-4 h-4" />
-                Camera
-              </button>
-              <button 
-                className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${
-                  inputMethod === 'upload' 
-                    ? 'bg-indigo-600 text-white shadow-md' 
-                    : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
-                }`}
-                onClick={() => setInputMethod('upload')}
-              >
-                <Upload className="w-4 h-4" />
-                Upload Video
-              </button>
-            </div>
+              Upload Video
+            </button>
+          </div>
 
-            {inputMethod === 'camera' ? (
-              <div className="aspect-video bg-gray-200 rounded-lg flex items-center justify-center border-2 border-dashed border-gray-300">
-                <div className="text-center p-4">
-                  <Camera className="w-12 h-12 mx-auto text-gray-400 mb-3" />
-                  <p className="text-gray-500 mb-2">Camera feed will appear here</p>
-                  <button className="px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm">
-                    Start Camera
-                  </button>
-                </div>
+          {inputMethod === 'camera' ? (
+            <div className="aspect-video bg-gradient-to-tr from-gray-100 to-gray-200 rounded-xl flex items-center justify-center border-2 border-dashed border-gray-300 hover:border-pink-400 transition">
+              <Camera className="w-12 h-12 text-gray-400" />
+            </div>
+          ) : (
+            <div className="aspect-video bg-gradient-to-tr from-gray-100 to-gray-200 rounded-xl flex items-center justify-center border-2 border-dashed border-gray-300 hover:border-pink-400 transition">
+              <Upload className="w-12 h-12 text-gray-400" />
+            </div>
+          )}
+        </section>
+
+        {/* Output Section */}
+        <section id="output" className="space-y-5">
+          <select 
+            value={outputLanguage}
+            onChange={(e) => setOutputLanguage(e.target.value)}
+            className="w-full p-3 border border-purple-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-purple-700 font-medium"
+          >
+            <option value="kannada">Kannada</option>
+            <option value="hindi">Hindi</option>
+            <option value="tamil">Tamil</option>
+            <option value="telugu">Telugu</option>
+            <option value="marathi">Marathi</option>
+            <option value="bengali">Bengali</option>
+          </select>
+
+          <div className="bg-gradient-to-tr from-indigo-50 to-purple-50 rounded-xl p-6 min-h-[150px] flex items-center justify-center border border-purple-200">
+            {isProcessing ? (
+              <div className="text-center space-y-2">
+                <div className="animate-pulse text-gray-500 text-sm">Processing translation...</div>
+                <div className="inline-block animate-spin rounded-full h-7 w-7 border-b-2 border-indigo-600"></div>
               </div>
             ) : (
-              <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center bg-gray-50">
-                <Upload className="w-12 h-12 mx-auto text-gray-400 mb-3" />
-                <p className="text-gray-500 mb-4">Drag & drop or click to upload sign language video</p>
-                <button className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors">
-                  Browse Files
-                </button>
-              </div>
-            )}
-
-            <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
-              <h3 className="font-semibold text-blue-800 mb-2">Tips for best results:</h3>
-              <ul className="text-blue-600 text-sm list-disc list-inside space-y-1">
-                <li>Ensure good lighting on your hands</li>
-                <li>Keep your hands visible and well-framed</li>
-                <li>Sign clearly and at a moderate pace</li>
-              </ul>
-            </div>
-          </div>
-
-          {/* Output Section */}
-          <div className="space-y-6">
-            <h2 className="text-xl font-semibold text-gray-800 flex items-center gap-2">
-              <Languages className="w-5 h-5" />
-              Output
-            </h2>
-            
-            <div className="mb-4">
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Translate to:
-              </label>
-              <select 
-                value={outputLanguage}
-                onChange={(e) => setOutputLanguage(e.target.value)}
-                className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
-              >
-                <option value="kannada">Kannada</option>
-                <option value="hindi">Hindi</option>
-                <option value="tamil">Tamil</option>
-                <option value="telugu">Telugu</option>
-                <option value="marathi">Marathi</option>
-                <option value="bengali">Bengali</option>
-              </select>
-            </div>
-
-            <div className="bg-gray-100 rounded-lg p-4 min-h-[200px] flex flex-col">
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Translation:
-              </label>
-              <div className="flex-1 bg-white rounded-lg border border-gray-300 p-4 flex items-center justify-center">
-                {isProcessing ? (
-                  <div className="text-center">
-                    <div className="animate-pulse text-gray-500 mb-2">Processing translation...</div>
-                    <div className="inline-block animate-spin rounded-full h-6 w-6 border-b-2 border-indigo-600"></div>
-                  </div>
+              <div className="text-center w-full text-gray-700">
+                {translatedText ? (
+                  <p className="text-2xl font-bold text-purple-700">{translatedText}</p>
                 ) : (
-                  <div className="text-center w-full">
-                    {translatedText ? (
-                      <div>
-                        <p className="text-2xl font-semibold text-gray-800 mb-2">{translatedText}</p>
-                        <p className="text-sm text-gray-500">Translated to {outputLanguage}</p>
-                      </div>
-                    ) : (
-                      <p className="text-gray-500">Translation will appear here</p>
-                    )}
-                  </div>
+                  <p className="text-gray-400">Translation will appear here</p>
                 )}
               </div>
-            </div>
-
-            <div className="flex gap-4">
-              <button 
-                onClick={handleTranslate}
-                disabled={isProcessing}
-                className="flex items-center gap-2 px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex-1 justify-center"
-              >
-                <Play className="w-4 h-4" />
-                {isProcessing ? 'Processing...' : 'Translate'}
-              </button>
-              
-              <button 
-                disabled={!translatedText}
-                className="flex items-center gap-2 px-4 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                <Download className="w-4 h-4" />
-                Download
-              </button>
-            </div>
-
-            {translatedText && (
-              <div className="bg-green-50 p-3 rounded-lg border border-green-200">
-                <p className="text-green-700 text-sm">✓ Translation successful! You can now download the result.</p>
-              </div>
             )}
           </div>
-        </div>
+
+          {/* Buttons */}
+          <div className="space-y-4">
+            <button 
+              onClick={handleTranslate}
+              disabled={isProcessing}
+              className="w-full flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-medium text-white bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-600 hover:opacity-90 shadow-lg transition disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              <Play className="w-5 h-5" />
+              {isProcessing ? 'Processing...' : 'Translate'}
+            </button>
+            
+            <button 
+              disabled={!translatedText}
+              className="w-full flex items-center justify-center gap-2 px-6 py-3 border border-purple-300 text-gray-700 rounded-xl hover:bg-purple-50 transition disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              <Download className="w-5 h-5" />
+              Download
+            </button>
+          </div>
+        </section>
       </main>
 
-      <footer className="max-w-6xl mx-auto mt-8 text-center text-gray-600">
-        <p>Sign Language to Regional Language Translation Project • Built with React + Vite + Tailwind CSS</p>
+      {/* About Section */}
+      <section id="about" className="max-w-3xl mx-auto mt-12 bg-white rounded-2xl shadow-md p-6 text-center space-y-3">
+        <h2 className="text-2xl font-bold text-purple-700">About This Project</h2>
+        <p className="text-gray-600">This project translates Indian/American Sign Language into multiple regional languages using AI-powered translation.</p>
+      </section>
+
+      {/* Footer */}
+      <footer className="max-w-3xl mx-auto mt-8 text-center text-gray-500 text-sm">
+        <p className="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-600 font-semibold">✨Magic ✨</p>
       </footer>
     </div>
   )
